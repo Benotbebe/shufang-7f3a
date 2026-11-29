@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0e1a">
+<title>书房 · 公开目录</title>
+<meta name="description" content="书房公开目录：按分类浏览、搜索书名与作者。书籍文件仅保存在本机。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e1a'/%3E%3Crect x='5' y='5' width='54' height='54' rx='11' fill='none' stroke='%235ee7ff' stroke-width='2'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23f7fbff'%3E%E8%97%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="library/style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="bg-ambient" id="bg-ambient"></div>
+  <div class="bg-layer" id="bg-layer-a"></div>
+  <div class="bg-layer" id="bg-layer-b"></div>
+</div>
+<div class="screentone" aria-hidden="true"></div>
+<div class="bg-toast" id="bg-toast" aria-live="polite"></div>
+
+<a class="skip" href="#app">跳到书目</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#/" aria-label="返回书房首页">
+      <span class="brand-seal" aria-hidden="true">藏</span>
+      <span class="brand-text">书房 <em>// LIBRARY</em></span>
+    </a>
+    <div class="topbar-actions">
+      <p class="topbar-meta" id="topbar-meta"></p>
+      <button class="view-btn" id="view-btn" type="button" title="只看背景（V）" aria-label="只看背景">
+        <svg class="view-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9"/>
+          <polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/>
+          <line x1="3" y1="21" x2="10" y2="14"/>
+        </svg>
+        <span class="view-btn-label">只看背景</span>
+      </button>
+      <button class="bg-switch" id="bg-switch" type="button" title="更换背景">
+        <svg class="bg-switch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+          <path d="M21 3v5h-5"/>
+          <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+          <path d="M8 16H3v5"/>
+        </svg>
+        <span class="bg-switch-label">更换背景</span>
+        <span class="bg-switch-count" id="bg-count">-- / --</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p class="footer-hint">PDF 直接翻开 · EPUB 下载到本地</p>
+    <p class="footer-meta" id="footer-meta"></p>
+  </div>
+</footer>
+
+<button class="view-exit" id="view-exit" type="button" title="显示界面（Esc）" aria-label="显示界面">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="4 14 10 14 10 20"/>
+    <polyline points="20 10 14 10 14 4"/>
+    <line x1="14" y1="10" x2="21" y2="3"/>
+    <line x1="3" y1="21" x2="10" y2="14"/>
+  </svg>
+  <span>显示界面</span>
+</button>
+
+<noscript>
+  <div class="wrap noscript">这个书架需要 JavaScript 才能打开书目。请启用后再刷新。</div>
+</noscript>
+
+<script>window.PUBLIC_CATALOG = true;</script>
+<script src="library/data.js"></script>
+<script src="library/app.js"></script>
+</body>
+</html>
